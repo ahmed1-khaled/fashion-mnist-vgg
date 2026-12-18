@@ -149,6 +149,11 @@ Both models completed the 12-epoch GitHub Actions training run. The checkpoints 
 
 VGG19-style has a 0.11 percentage-point higher test accuracy in this recorded run, at the cost of approximately 203,776 additional parameters.
 
+![Fashion-MNIST VGG16-style and VGG19-style comparison](assets/model-results.svg)
+
+The chart is generated from the committed `reports/model-comparison.csv`. It shows the saved validation/test accuracy and parameter counts from the same completed training run.
+
+
 **Interpretation:** the recorded gap is small. These values describe one run with seed 42, not an average across multiple independent seeds. A more robust model comparison should repeat the experiment across several seeds and report variation, per-class metrics, and a confusion matrix.
 
 ### Downloadable model files
@@ -160,6 +165,10 @@ VGG19-style has a 0.11 percentage-point higher test accuracy in this recorded ru
 
 The recorded metrics are also available in [`reports/model-comparison.csv`](reports/model-comparison.csv).
 
+## Notebook walkthrough
+
+The [Fashion-MNIST VGG16/VGG19 comparison notebook](notebooks/fashion_mnist_vgg16_vgg19_comparison.ipynb) provides a notebook-based walkthrough of the experiment. The saved result chart shown above is generated from the committed comparison CSV rather than an invented training-history curve.
+
 ## Repository contents
 
 ~~~text
@@ -168,7 +177,8 @@ fashion-mnist-vgg/
 │   ├── fashion-mnist-training.yml
 │   └── publish-trained-models.yml
 ├── assets/
-│   └── fashion-mnist-architecture.svg
+│   ├── fashion-mnist-architecture.svg
+│   └── model-results.svg
 ├── models/
 │   ├── vgg16_fashion_mnist.keras
 │   └── vgg19_fashion_mnist.keras
@@ -185,7 +195,7 @@ fashion-mnist-vgg/
 ### Important files
 
 - `train.py` contains the dataset loader, preprocessing, model builders, callbacks, training loop, checkpoint saving, and comparison CSV export.
-- `notebooks/` contains the companion notebook version of the experiment.
+- [`notebooks/fashion_mnist_vgg16_vgg19_comparison.ipynb`](notebooks/fashion_mnist_vgg16_vgg19_comparison.ipynb) contains the companion experiment walkthrough, including data loading, preprocessing, model construction, and the training/evaluation flow.
 - `models/` contains the published full-run Keras checkpoints.
 - `reports/model-comparison.csv` contains the metrics used in the result table.
 - `.github/workflows/` contains the automated training and checkpoint-publishing workflows.
