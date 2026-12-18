@@ -1,5 +1,7 @@
 # Fashion-MNIST VGG16 and VGG19 Comparison
 
+[![Training](https://github.com/ahmed1-khaled/fashion-mnist-vgg-comparison/actions/workflows/fashion-mnist-training.yml/badge.svg)](https://github.com/ahmed1-khaled/fashion-mnist-vgg-comparison/actions/workflows/fashion-mnist-training.yml)
+
 A small image-classification project that compares VGG16-style and VGG19-style convolutional networks on Fashion-MNIST.
 
 ## Models
