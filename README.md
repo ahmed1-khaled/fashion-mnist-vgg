@@ -45,7 +45,7 @@ A CUDA-enabled TensorFlow setup or Google Colab GPU is recommended for faster lo
 
 The GitHub Actions workflow runs the 12-epoch comparison when training source files are updated on `main`, and can also be started manually from the Actions tab. On success, it uploads both trained model files and `reports/model-comparison.csv` as a downloadable workflow artifact. The workflow uses a hosted CPU runner; runtime depends on runner load.
 
-Model files are kept as workflow artifacts rather than committed to the repository.
+Model checkpoints are published as a workflow artifact to keep large binary files out of Git history; the verified comparison CSV is committed in the repository.
 
 ## Outputs
 
@@ -53,7 +53,18 @@ A full run saves trained models in `artifacts/` and metrics in `reports/model-co
 
 ## Previous version
 
-The previous notebook in the local Downloads folder reported about 10% test accuracy for both VGG16 and VGG19. Those results were not retained as valid model results. This repository contains a clean training implementation; use the full comparison to produce current metrics.
+## Latest verified results
+
+Both models completed the full 12-epoch GitHub Actions training run using batch size 64 and width multiplier 0.5. The reported test accuracy is measured on the held-out 10,000-image test split.
+
+| Model | Best epoch | Validation accuracy | Test accuracy | Parameters |
+|---|---:|---:|---:|---:|
+| VGG16-style | 9 | 92.15% | **91.76%** | 765,466 |
+| VGG19-style | 10 | 92.25% | **91.87%** | 969,242 |
+
+The reproducible comparison values are committed in [`reports/model-comparison.csv`](reports/model-comparison.csv). The two trained `.keras` checkpoints are available in the [successful GitHub Actions run artifact](https://github.com/ahmed1-khaled/fashion-mnist-vgg/actions/runs/50246406502).
+
+These values are from one completed run; they are not a multi-seed average.
 
 ## Author
 
