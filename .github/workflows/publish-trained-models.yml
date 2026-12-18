@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/publish-trained-models.yml"
+  workflow_run:
+    workflows: ["Fashion-MNIST Training"]
+    types: [completed]
 
 permissions:
   actions: read
@@ -12,6 +15,7 @@ permissions:
 
 jobs:
   publish-models:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,7 +29,7 @@ jobs:
         with:
           name: fashion-mnist-models-and-results
           repository: ${{ github.repository }}
-          run-id: 50246406502
+          run-id: ${{ github.event.workflow_run.id || 50246406502 }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: downloaded
 
@@ -51,5 +55,5 @@ jobs:
             echo "No model changes to publish."
             exit 0
           fi
-          git commit -m "Add trained Fashion-MNIST model checkpoints"
+          git commit -m "Update trained Fashion-MNIST model checkpoints"
           git push origin HEAD:main
