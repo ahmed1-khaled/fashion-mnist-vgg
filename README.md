@@ -17,6 +17,7 @@ The project uses the same dataset split, preprocessing, optimizer, callbacks, an
 - [Model architectures](#model-architectures)
 - [Training configuration](#training-configuration)
 - [Latest verified results](#latest-verified-results)
+- [Notebook walkthrough](#notebook-walkthrough)
 - [Repository contents](#repository-contents)
 - [Installation](#installation)
 - [Train the models](#train-the-models)
