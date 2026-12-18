@@ -42,7 +42,7 @@ The experiment is intentionally controlled: both variants use the same training 
 
 ## Dataset
 
-[ Fashion-MNIST ](https://github.com/zalandoresearch/fashion-mnist) is a grayscale image-classification dataset containing 70,000 fashion product images across 10 classes. Each original image is 28 × 28 pixels.
+[Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) is a grayscale image-classification dataset containing 70,000 fashion product images across 10 classes. Each original image is 28 × 28 pixels.
 
 ### Class labels
 
