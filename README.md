@@ -43,13 +43,17 @@ A CUDA-enabled TensorFlow setup or Google Colab GPU is recommended for faster lo
 
 ## Automated training
 
-The GitHub Actions workflow runs the 12-epoch comparison when training source files are updated on `main`, and can also be started manually from the Actions tab. On success, it uploads both trained model files and `reports/model-comparison.csv` as a downloadable workflow artifact. The workflow uses a hosted CPU runner; runtime depends on runner load.
-
-Model checkpoints are published as a workflow artifact to keep large binary files out of Git history; the verified comparison CSV is committed in the repository.
+The GitHub Actions workflow runs the 12-epoch comparison when training source files are updated on `main`, and can also be started manually from the Actions tab. On success, it uploads both trained model files and the comparison report as a workflow artifact. A second workflow automatically publishes the trained checkpoints into `models/` after each successful training run. The training runner uses hosted CPU resources, so runtime depends on runner load.
 
 ## Outputs
 
-A full run saves trained models in `artifacts/` and metrics in `reports/model-comparison.csv`. The small smoke test only checks that the training pipeline runs; it is not a performance benchmark.
+A full training run publishes these files:
+
+- [VGG16 checkpoint](models/vgg16_fashion_mnist.keras)
+- [VGG19 checkpoint](models/vgg19_fashion_mnist.keras)
+- [Model comparison report](reports/model-comparison.csv)
+
+The training workflow also keeps a downloadable artifact for reproducibility. The small smoke test only checks that the training pipeline runs; it is not a performance benchmark.
 
 ## Previous version
 
