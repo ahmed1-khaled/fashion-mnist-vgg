@@ -1,0 +1,55 @@
+name: Publish Trained Fashion-MNIST Models
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-trained-models.yml"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download verified training artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: fashion-mnist-models-and-results
+          repository: ${{ github.repository }}
+          run-id: 50246406502
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: downloaded
+
+      - name: Validate and stage model files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p models
+          test -s downloaded/fashion-mnist-models-and-results/artifacts/vgg16_fashion_mnist.keras
+          test -s downloaded/fashion-mnist-models-and-results/artifacts/vgg19_fashion_mnist.keras
+          cp downloaded/fashion-mnist-models-and-results/artifacts/vgg16_fashion_mnist.keras models/
+          cp downloaded/fashion-mnist-models-and-results/artifacts/vgg19_fashion_mnist.keras models/
+          ls -lh models/
+
+      - name: Commit model checkpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/*.keras
+          if git diff --cached --quiet; then
+            echo "No model changes to publish."
+            exit 0
+          fi
+          git commit -m "Add trained Fashion-MNIST model checkpoints"
+          git push origin HEAD:main
