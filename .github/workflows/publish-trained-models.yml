@@ -34,10 +34,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p models
-          test -s downloaded/fashion-mnist-models-and-results/artifacts/vgg16_fashion_mnist.keras
-          test -s downloaded/fashion-mnist-models-and-results/artifacts/vgg19_fashion_mnist.keras
-          cp downloaded/fashion-mnist-models-and-results/artifacts/vgg16_fashion_mnist.keras models/
-          cp downloaded/fashion-mnist-models-and-results/artifacts/vgg19_fashion_mnist.keras models/
+          test -s downloaded/artifacts/vgg16_fashion_mnist.keras
+          test -s downloaded/artifacts/vgg19_fashion_mnist.keras
+          cp downloaded/artifacts/vgg16_fashion_mnist.keras models/
+          cp downloaded/artifacts/vgg19_fashion_mnist.keras models/
           ls -lh models/
 
       - name: Commit model checkpoints
